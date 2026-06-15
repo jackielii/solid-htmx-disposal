@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solid + HTMX reactive-scope disposal</title>
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; line-height: 1.5; }
+    code { background: #f0f0f0; padding: 0 .25em; border-radius: 3px; }
+    button { font-size: 1rem; padding: .5rem 1rem; margin: 1rem 0; cursor: pointer; }
+    .stage { border: 1px solid #ccc; padding: 1rem; border-radius: 6px; }
+    .stage > div { padding: .4rem .6rem; margin: .3rem 0; border-radius: 4px; }
+    .ce { background: #e6f7e6; }
+    .manual { background: #fde8e8; }
+    .wired { background: #e8eefd; }
+  </style>
+</head>
+<body>
+  <h1>Solid reactive-scope disposal across an HTMX swap</h1>
+  <p>
+    Open the devtools console. Each ticker runs a <code>setInterval</code> inside an
+    <code>onMount</code>/<code>onCleanup</code> and logs a tick every second.
+    Click the button: HTMX does <code>hx-swap="innerHTML"</code> on the stage, removing
+    every ticker. Watch which tickers' <code>[CLEANUP]</code> fires and whose ticks stop.
+  </p>
+
+  <button hx-get="/empty.html" hx-target="#stage" hx-swap="innerHTML">
+    Swap the stage (HTMX removes all tickers from the DOM)
+  </button>
+
+  <div id="stage" class="stage">
+    <!-- populated by src/main.jsx on load -->
+  </div>
+
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
